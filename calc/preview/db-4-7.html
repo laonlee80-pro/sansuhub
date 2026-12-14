@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <title>계산서 미리보기 · 예제 4-7 파이프서포트 좌굴 허용하중 | 산수허브</title>
-    <meta name="description" content="예제 4-7 파이프서포트 좌굴 허용하중 — CalcpadCE 계산서를 기본 입력값으로 미리 보기">
+    <title>계산서 미리보기 · 예제 4-7 균일 원형강관 이론 좌굴하중과 설계 허용압축력 | 산수허브</title>
+    <meta name="description" content="예제 4-7 균일 원형강관 이론 좌굴하중과 설계 허용압축력 — CalcpadCE 계산서를 기본 입력값으로 미리 보기">
     <link rel="icon" type="image/svg+xml" href="../../assets/logo-symbol.svg">
     <script src="../../assets/analytics.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    
     <style>
         body {
             background-color: white;
@@ -771,33 +770,70 @@ html,body{max-width:none!important;margin:0!important;padding:0!important;backgr
 </style>
 </head>
 <body>
-<div class="pvbar"><div class="pvin"><a href="../../index.html"><img src="../../assets/logo-h.svg" alt="산수허브"></a><span class="pvt">계산서 미리보기</span><span class="pvact"><a class="pri" style="background:#0f6e56;border-color:#0f6e56" href="../web/db-4-7.html">웹에서 계산</a><a href="../dongbari/#ex4-7">← 예제 목록</a><a class="pri" href="../dongbari/forms/04%EC%9E%A5_%EB%B6%80%EC%9E%AC%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/%EC%98%88%EC%A0%9C4-7_%ED%8C%8C%EC%9D%B4%ED%94%84%EC%84%9C%ED%8F%AC%ED%8A%B8%EC%A2%8C%EA%B5%B4_%ED%97%88%EC%9A%A9%ED%95%98%EC%A4%91_%EC%9E%85%EB%A0%A5%ED%8F%BC.cpd" download data-example="4-7">⤓ 계산파일 받기</a></span></div></div>
-<div class="pvnote"><div><b>기본 입력값</b>으로 계산한 결과입니다. 계산파일을 받아 CalcpadCE에서 입력값을 바꾸면 내 조건으로 다시 계산됩니다.</div></div>
+<div class="pvbar"><div class="pvin"><a href="../../index.html"><img src="../../assets/logo-h.svg" alt="산수허브"></a><span class="pvt">계산서 미리보기</span><span class="pvact"><a class="pri" style="background:#0f6e56;border-color:#0f6e56" href="../web/db-4-7.html">웹에서 계산</a><a href="../dongbari/#ex4-7">← 예제 목록</a><a class="pri" href="../dongbari/forms/04%EC%9E%A5_%EB%B6%80%EC%9E%AC%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/%EC%98%88%EC%A0%9C4-7_%ED%8C%8C%EC%9D%B4%ED%94%84%EC%84%9C%ED%8F%AC%ED%8A%B8%EC%A2%8C%EA%B5%B4_%ED%97%88%EC%9A%A9%ED%95%98%EC%A4%91_%EC%9E%85%EB%A0%A5%ED%8F%BC.zip" download data-example="4-7">⤓ 계산파일 받기</a></span></div></div>
+<div class="pvnote"><div><b>기본 입력값</b>으로 계산한 결과입니다(CalcpadCE, 2026-12-14). 계산파일을 받아 CalcpadCE에서 입력값을 바꾸면 내 조건으로 다시 계산됩니다.</div></div>
 <div class="pvdoc">
-    <h3><h1>예제 4-7 파이프 서포트 Φ60.5×2.3t 허용하중 (기초) — 입력폼</h1> </h3>
+<h1 style="font-size:15pt">예제 4-7 균일 원형강관 Φ60.5×2.3의 이론 좌굴하중과 설계 허용압축력 비교 — 입력폼</h1> 
 <hr/> 
-<p>[입력폼] 입력값을 바꾼 뒤 ▶(Calculate)를 누르세요. 폼↔코드 전환: F4. </p>
-<p>Euler 좌굴로 허용하중 산정 후 KDS 표 2.6-1과 비교. </p>
-<h3><h2>1. 설계 조건</h2> </h3>
+<p>원고 절차: 주어진 조건 → Step 1 단면 성능 → Step 2 세장비(설명용) → Step 3 Euler 좌굴하중 → Step 4 허용하중 → 채택값 → 실무 팁 </p>
+<p>이론 모델: 외관 Φ60.5×2.3 치수의 균일 원형강관(내관·핀·겹침부 무시 — 교육용). Euler 이론값과 제품 설계 허용압축력(KDS 3.2.1(3))을 구분한다. </p>
+<h2 style="font-size:12pt; font-weight:bold">주어진 조건</h2> 
+<div style="margin-left:22pt"> 
 <p>외경 :  <span class="eq"><var>D</var> = 60.5 <i>mm</i></span></p>
-<p>내경 :  <span class="eq"><var>d</var> = 55.9 <i>mm</i></span></p>
-<p>설치 높이 :  <span class="eq"><var>L</var> = <u class="input-8">3000</u>  <i>mm</i></span></p>
+<p>두께(외관) :  <span class="eq"><var>t</var><sub>w</sub> = <u class="input-9">2.3</u>  <i>mm</i></span></p>
+<p>내경(D − 2t) :  <span class="eq"><var>d</var> = <var>D</var> − 2 · <var>t</var><sub>w</sub> = 60.5 <i>mm</i> − 2 · 2.3 <i>mm</i> = 55.9 <i>mm</i></span></p>
+<p>설치 높이 :  <span class="eq"><var>L</var> = <u class="input-11">3000</u>  <i>mm</i></span></p>
 <p>유효좌굴길이계수(양단핀) :  <span class="eq"><var>k</var> = 1</span></p>
-<p>탄성계수 :  <span class="eq"><var>E</var> = 205000 <i>MPa</i></span></p>
-<p>안전율(KDS 1.8조) :  <span class="eq"><var>SF</var> = 3</span></p>
-<h3><h2>2. 단면 성능</h2> </h3>
+<p>탄성계수(강재, KDS 14 30 05:2024 표 3.3-6) :  <span class="eq"><var>E</var> = 210000 <i>MPa</i></span></p>
+<p>안전율(단품 동바리, KDS 21 50 00:2024 표 1.8-1) :  <span class="eq"><var>SF</var> = 3</span></p>
+<p>파이프 서포트 압축성능(KDS 표 2.6-1 규정값, 길이 6,000 mm 이하) :  <span class="eq"><var>P</var><sub>c</sub> = 40 <i>kN</i></span></p>
+</div> 
+<div style="margin-left:22pt; margin-top:6pt; margin-bottom:6pt; text-align:center"> 
+<img src="../dongbari/forms/04%EC%9E%A5_%EB%B6%80%EC%9E%AC%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/Images/fig_4-10.png" alt="그림 4-10" style="width:400pt; max-width:100%"> 
+<p style="margin:4pt 0 0 0; font-size:90%"><b>그림 4-10</b> &nbsp;균일 강관의 Euler 이론 좌굴하중과 제품 내력의 구분 (원고 조건)</p> 
+</div> 
+<h2 style="font-size:12pt; font-weight:bold">Step 1: 단면 성능</h2> 
+<div style="margin-left:22pt"> 
 <p>단면적 :  <span class="eq"><var>A</var> = <span class="dvc"><var>π</var><span class="dvl"></span>4</span> ·  ( <var>D</var><sup>2</sup> − <var>d</var><sup>2</sup> )  = <span class="dvc">3.141593<span class="dvl"></span>4</span> ·  (  ( 60.5 <i>mm</i> ) <sup>2</sup> −  ( 55.9 <i>mm</i> ) <sup>2</sup> )  = 420.533593 <i>mm</i><sup class="unit">2</sup></span></p>
 <p>단면2차모멘트 :  <span class="eq"><var>I</var> = <span class="dvc"><var>π</var><span class="dvl"></span>64</span> ·  ( <var>D</var><sup>4</sup> − <var>d</var><sup>4</sup> )  = <span class="dvc">3.141593<span class="dvl"></span>64</span> ·  (  ( 60.5 <i>mm</i> ) <sup>4</sup> −  ( 55.9 <i>mm</i> ) <sup>4</sup> )  = 178334.1036 <i>mm</i><sup class="unit">4</sup></span></p>
 <p>단면2차반경 :  <span class="eq"><var>r</var> = &ensp;&ensp;<span class="o1"><span class="r1"></span><span class="dvc"><var>I</var><span class="dvl"></span><var>A</var></span></span> = &ensp;&ensp;<span class="o1"><span class="r1"></span><span class="dvc">178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span>420.533593 <i>mm</i><sup class="unit">2</sup></span></span> = 20.592869 <i>mm</i></span></p>
-<h3><h2>3. 세장비 검토</h2> </h3>
-<p>세장비 :  <span class="eq"><var>λ</var> = <span class="dvc"><var>k</var> · <var>L</var><span class="dvl"></span><var>r</var></span> = <span class="dvc">1 · 3000 <i>mm</i><span class="dvl"></span>20.592869 <i>mm</i></span> = 145.681498</span></p>
-<p>한계 세장비 :  <span class="eq"><var>λ</var><sub>max</sub> = 200</span></p>
-<b style="color:green">λ ≤ 200 → 합격 (OK)</b> 
-<h3><h2>4. Euler 좌굴하중 / 허용하중</h2> </h3>
-<p>Euler 좌굴하중 :  <span class="eq"><var>P</var><sub>cr</sub> = <span class="dvc"><var>π</var><sup>2</sup> · <var>E</var> · <var>I</var><span class="dvl"></span> ( <var>k</var> · <var>L</var> ) <sup>2</sup></span> = <span class="dvc">3.141593<sup>2</sup> · 205000 <i>MPa</i> · 178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span> ( 1 · 3000 <i>mm</i> ) <sup>2</sup></span> = 40.090872 <i>kN</i></span></p>
-<p>허용하중 :  <span class="eq"><var>P</var><sub>allow</sub> = <span class="dvc"><var>P</var><sub>cr</sub><span class="dvl"></span><var>SF</var></span> = <span class="dvc">40.090872 <i>kN</i><span class="dvl"></span>3</span> = 13.363624 <i>kN</i></span></p>
-<p>KDS 표 2.6-1: 압축성능 40 kN ÷ 3.0 = 13.3 kN → 설계 허용 13.3 kN 채택. </p>
-<h3><h2>결론</h2> </h3>
-<p>Φ60.5×2.3t, L=3.0m: 설계 허용하중 13.3 kN. 층고 3.5m↑ 시스템 동바리 검토. </p>
- </div>
+</div> 
+<h2 style="font-size:12pt; font-weight:bold">Step 2: 세장비 (설명용)</h2> 
+<div style="margin-left:22pt"> 
+<p>이론 모델의 세장비 :  <span class="eq"><var>λ</var> = <span class="dvc"><var>k</var> · <var>L</var><span class="dvl"></span><var>r</var></span> = <span class="dvc">1 · 3000 <i>mm</i><span class="dvl"></span>20.592869 <i>mm</i></span> = 145.681498</span></p>
+<p>※ 세장비가 클수록 좌굴에 민감함을 보이는 값 (판정 항목 아님) </p>
+</div> 
+<h2 style="font-size:12pt; font-weight:bold">Step 3: Euler 좌굴하중</h2> 
+<div style="margin-left:22pt"> 
+<p>Euler 좌굴하중 :  <span class="eq"><var>P</var><sub>cr</sub> = <span class="dvc"><var>π</var><sup>2</sup> · <var>E</var> · <var>I</var><span class="dvl"></span> ( <var>k</var> · <var>L</var> ) <sup>2</sup></span> = <span class="dvc">3.141593<sup>2</sup> · 210000 <i>MPa</i> · 178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span> ( 1 · 3000 <i>mm</i> ) <sup>2</sup></span> = 41.068698 <i>kN</i></span></p>
+</div> 
+<h2 style="font-size:12pt; font-weight:bold">Step 4: 허용하중</h2> 
+<div style="margin-left:22pt"> 
+<p>이론 비교값(P_cr/SF) :  <span class="eq"><var>P</var><sub>th</sub> = <span class="dvc"><var>P</var><sub>cr</sub><span class="dvl"></span><var>SF</var></span> = <span class="dvc">41.068698 <i>kN</i><span class="dvl"></span>3</span> = 13.689566 <i>kN</i></span></p>
+<p>설계 허용압축력(압축성능 ÷ 안전율, KDS 3.2.1(3)) :  <span class="eq"><var>P</var><sub>allow</sub> = <span class="dvc"><var>P</var><sub>c</sub><span class="dvl"></span><var>SF</var></span> = <span class="dvc">40 <i>kN</i><span class="dvl"></span>3</span> = 13.333333 <i>kN</i></span></p>
+<p>이론 비교값/설계 허용압축력 :  <span class="eq"><span class="dvc"><var>P</var><sub>th</sub><span class="dvl"></span><var>P</var><sub>allow</sub></span> = <span class="dvc">13.689566 <i>kN</i><span class="dvl"></span>13.333333 <i>kN</i></span> = 1.026717</span></p>
+<p>※ 두 값이 비슷한 것은 이 길이에서의 우연한 일치이며, 이론값을 제품의 길이별 허용내력 공식으로 일반화하지 않는다. </p>
+</div> 
+<h2 style="font-size:12pt; font-weight:bold">채택값 (원고 조건 기준)</h2> 
+<div style="margin-left:22pt"> 
+<p>• 파이프 서포트 설계 허용압축력 = 13.3 kN (압축성능 40 kN ÷ 3.0) — 제품 사용길이 범위와 설치조건 안에서 적용. </p>
+<p>• L = 3.0 m 균일 강관 이론값 P_cr = 41.1 kN, P_cr/3 = 13.7 kN은 비교용이며 판정에 쓰지 않음. </p>
+<p>• ※ 파이프 서포트는 KDS 21 50 00:2024 표 1.8-1에 따라 안전율 3.0 적용 (조립형 시스템 동바리 2.5와 구분). </p>
+</div> 
+<h2 style="font-size:12pt; font-weight:bold">실무 팁</h2> 
+<div style="margin-left:22pt"> 
+<p>• 균일 강관 이론값 P_cr/3은 부재 길이가 길어질수록 빠르게 줄어든다(외관 단면, k = 1.0). </p>
+<p>  길이 2.0 m :  <span class="eq"><var>P</var><sub>L20</sub> = <span class="dvc up"><span class="dvc"><var>π</var><sup>2</sup> · <var>E</var> · <var>I</var><span class="dvl"></span> ( <var>k</var> · 2000 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span><var>SF</var></span> = <span class="dvc up"><span class="dvc">3.141593<sup>2</sup> · 210000 <i>MPa</i> · 178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span> ( 1 · 2000 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span>3</span> = 30.801523 <i>kN</i></span></p>
+<p>  길이 2.5 m :  <span class="eq"><var>P</var><sub>L25</sub> = <span class="dvc up"><span class="dvc"><var>π</var><sup>2</sup> · <var>E</var> · <var>I</var><span class="dvl"></span> ( <var>k</var> · 2500 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span><var>SF</var></span> = <span class="dvc up"><span class="dvc">3.141593<sup>2</sup> · 210000 <i>MPa</i> · 178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span> ( 1 · 2500 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span>3</span> = 19.712975 <i>kN</i></span></p>
+<p>  길이 3.0 m :  <span class="eq"><var>P</var><sub>L30</sub> = <span class="dvc up"><span class="dvc"><var>π</var><sup>2</sup> · <var>E</var> · <var>I</var><span class="dvl"></span> ( <var>k</var> · 3000 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span><var>SF</var></span> = <span class="dvc up"><span class="dvc">3.141593<sup>2</sup> · 210000 <i>MPa</i> · 178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span> ( 1 · 3000 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span>3</span> = 13.689566 <i>kN</i></span></p>
+<p>  길이 3.5 m :  <span class="eq"><var>P</var><sub>L35</sub> = <span class="dvc up"><span class="dvc"><var>π</var><sup>2</sup> · <var>E</var> · <var>I</var><span class="dvl"></span> ( <var>k</var> · 3500 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span><var>SF</var></span> = <span class="dvc up"><span class="dvc">3.141593<sup>2</sup> · 210000 <i>MPa</i> · 178334.1036 <i>mm</i><sup class="unit">4</sup><span class="dvl"></span> ( 1 · 3500 <i>mm</i> ) <sup>2</sup></span><span class="dvl"></span>3</span> = 10.05764 <i>kN</i></span></p>
+<p>• 제품의 사용길이별 성능자료가 있으면 내력 정의(극한·허용)와 설치조건을 맞춘 뒤 비교한다. </p>
+<p>• 층고가 높아 연결재 설치가 많아지거나 제품 사용길이에 가까우면 시스템 동바리를 비교 검토한다. KOSHA GUIDE D-C-9-2026 7.5.4(1)(자)는 층고 4 m 초과(안전인증 동바리 제외), 타설 두께 1 m 초과로 설치 곤란·조립 간격 과밀인 경우 안전한 지지구조로 변경하도록 권고(기술지원규정의 권고 — 법령상 금지 높이는 아님). </p>
+<p>• 높이와 관련된 세 가지 확인 항목(법령 3.5 m 수평연결재, 제품 최대 사용길이, KOSHA 지지구조 변경 권고)은 서로 다른 규정이므로 각각 확인한다. </p>
+</div> 
+<p>&nbsp;</p>
+ 
+<hr/> 
+<p style="font-size:80%; color:#888">© 2026 산수허브 · <b>sansuhub.kr</b> — 본 계산은 교육·검토 보조용이며, 설계 책임은 사용자(기술자)에게 있습니다. 무단 복제·재배포 금지.</p>
+</div>
 </body></html>

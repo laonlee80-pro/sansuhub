@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="../../assets/logo-symbol.svg">
 <title>벽체 측압 웹 계산기 · 동바리 예제 3-3 | 산수허브</title>
-<meta name="description" content="KDS 측압식으로 콘크리트 벽체 거푸집 측압과 설계 측압을 바로 계산. 타설속도-측압 곡선 포함.">
+<meta name="description" content="KDS 21 50 00:2024 측압식으로 콘크리트 벽체 거푸집 측압과 설계 채택 측압을 바로 계산. 타설 속도-측압 곡선 포함.">
 <style>
 :root{--navy:#1A3A5C;--navy-d:#12293f;--navy-50:#eef3f8;--teal:#7FC4D4;--ink:#1b2530;--sub:#46525e;--mute:#6b7682;--line:#dfe3e8;--bg:#f4f6f8;--soft:#f4f6f8;--accent:#1A3A5C;
 --ok:#0f6e56;--ok-bg:#e3f4ee;--wip:#8a5a00;--wip-bg:#fdf1d8;--plan:#55606b;--plan-bg:#eceff2;--adv:#8c2a2a;--adv-bg:#fbe9e9;--r:12px}
@@ -135,27 +135,30 @@ footer.site b{color:var(--ink)} footer.site a{color:var(--navy)}
 <main class="wrap">
   <div class="crumb"><a href="../../index.html">홈</a> › <a href="../index.html">계산도구</a> › <a href="../dongbari/#ex3-3">거푸집동바리 설계</a> › 웹 계산기</div>
   <div class="wc-head">
-    <h1>예제 3-3 일반 벽체 측압 <span style="font-weight:400;color:var(--mute);font-size:.7em">웹 계산기</span></h1>
-    <p>KDS 측압식 P = C<sub>w</sub>·C<sub>c</sub>·[7.2 + 785R/(T + 17.8)]으로 벽체 측압을 구하고, 하한 30 kN/m²와 액압 한계 γ<sub>c</sub>·H로 설계 측압을 정합니다. 계산 절차는 CalcpadCE 예제 파일 3.3과 같습니다.</p>
-    <div class="row"><span class="tag cd">동바리 03장</span><span class="vtag" title="같은 입력을 CalcpadCE와 웹 계산기에 넣어 결과를 대조했습니다">✓ CalcpadCE 결과와 대조 검증</span></div>
+    <h1>예제 3-3 일반 벽체 측압 계산 <span style="font-weight:400;color:var(--mute);font-size:.7em">웹 계산기</span></h1>
+    <p>KDS 21 50 00:2024 식 (1.6-3) p = C<sub>w</sub>·C<sub>c</sub>·[7.2 + 790R/(T + 18)]으로 벽체 측압을 구하고, 하한 30·C<sub>w</sub>와 상한 γ<sub>c</sub>·H로 설계 측압을 정합니다. 계산 절차는 CalcpadCE 예제 파일 3-3과 같습니다.</p>
+    <div class="row"><span class="tag cd">동바리 03장</span><span class="vtag" title="같은 입력을 CalcpadCE 예제 파일의 계산식과 웹 계산기에 넣어 결과를 대조했습니다">✓ CalcpadCE 예제 파일과 대조 검증</span></div>
   </div>
   <div class="wc">
     <form class="panel inp" autocomplete="off" onsubmit="return false">
-      <h2>1. 설계 조건</h2>
-      <div class="fld"><label for="Cw">단위중량계수<i>C<sub>w</sub></i></label><span class="ib"><input id="Cw" inputmode="decimal" value="1.0"><span class="u">–</span></span></div>
-      <div class="fld"><label for="Cc">시멘트계수<i>C<sub>c</sub></i></label><span class="ib"><input id="Cc" inputmode="decimal" value="1.0"><span class="u">–</span></span></div>
-      <div class="fld"><label for="R">타설속도<i>R</i></label><span class="ib"><input id="R" inputmode="decimal" value="1.5"><span class="u">m/h</span></span></div>
+      <h2>주어진 조건</h2>
+      <div class="fld"><label for="Lw">벽체 길이<i>L<sub>w</sub></i></label><span class="ib"><input id="Lw" inputmode="decimal" value="2.0"><span class="u">m</span></span></div>
+      <div class="fld"><label for="H">타설 높이<i>H</i></label><span class="ib"><input id="H" inputmode="decimal" value="3.0"><span class="u">m</span></span></div>
+      <div class="fld"><label for="R">타설 속도<i>R</i></label><span class="ib"><input id="R" inputmode="decimal" value="1.5"><span class="u">m/h</span></span></div>
       <div class="fld"><label for="T">콘크리트 온도<i>T</i></label><span class="ib"><input id="T" inputmode="decimal" value="20"><span class="u">℃</span></span></div>
+      <div class="fld"><label for="Cc">시멘트계수<i>C<sub>c</sub></i></label><span class="ib"><input id="Cc" inputmode="decimal" value="1.0"><span class="u">–</span></span></div>
       <div class="fld"><label for="gc">콘크리트 단위중량<i>γ<sub>c</sub></i></label><span class="ib"><input id="gc" inputmode="decimal" value="24"><span class="u">kN/m³</span></span></div>
-      <div class="fld"><label for="H">벽체 높이<i>H</i></label><span class="ib"><input id="H" inputmode="decimal" value="3.0"><span class="u">m</span></span></div>
+      <div class="fld"><label for="Cw">단위중량계수<i>C<sub>w</sub></i></label><span class="ib"><input id="Cw" inputmode="decimal" value="1.0"><span class="u">–</span></span></div>
+      <div class="fld"><label for="Sl">슬럼프<i>S<sub>l</sub></i></label><span class="ib"><input id="Sl" inputmode="decimal" value="150"><span class="u">mm</span></span></div>
+      <div class="fld"><label for="dv">다짐깊이<i>d<sub>v</sub></i></label><span class="ib"><input id="dv" inputmode="decimal" value="1.2"><span class="u">m</span></span></div>
       <div class="ibtns"><button type="button" class="b2" id="reset">기본값</button><button type="button" class="b2" id="share">링크 복사</button><button type="button" class="b2" id="print">인쇄·PDF</button></div>
-      <div class="ibtns" style="margin-top:8px"><a class="b1" href="../dongbari/forms/03%EC%9E%A5_%ED%95%98%EC%A4%91%EA%B3%84%EC%82%B0%EC%8B%A4%EB%AC%B4/%EC%98%88%EC%A0%9C3-3_%EB%B2%BD%EC%B2%B4%EC%B8%A1%EC%95%95_%EA%B7%B8%EB%9E%98%ED%94%84_%EC%9E%85%EB%A0%A5%ED%8F%BC.cpd" download data-example="3-3">⤓ CalcpadCE 파일 받기</a></div>
-      <div class="fixed">시멘트계수 C<sub>c</sub>: 지연제 없음 1.0 · 경험식이므로 R, T는 숫자로 넣고 결과에 kN/m²를 붙입니다. 온도 T는 −17.8℃보다 높아야 합니다.</div>
+      <div class="ibtns" style="margin-top:8px"><a class="b1" href="../dongbari/forms/03%EC%9E%A5_%ED%95%98%EC%A4%91%EA%B3%84%EC%82%B0%EC%8B%A4%EB%AC%B4/%EC%98%88%EC%A0%9C3-3_%EB%B2%BD%EC%B2%B4%EC%B8%A1%EC%95%95_%EA%B7%B8%EB%9E%98%ED%94%84_%EC%9E%85%EB%A0%A5%ED%8F%BC.zip" download data-example="3-3">⤓ CalcpadCE 파일 받기</a></div>
+      <div class="fixed">시멘트계수 C<sub>c</sub>: 1종 포틀랜드, 지연제 없음 1.0 · 단위중량계수 C<sub>w</sub>: γ<sub>c</sub> = 24 kN/m³일 때 1.0 · 경험식이므로 R, T는 숫자로 넣고 결과에 kN/m²를 붙입니다. 온도 T는 −18℃보다 높아야 합니다.</div>
     </form>
     <div>
       <div id="verdict" class="verdict"></div>
-      <div class="panel plot"><h3>측압 – 타설속도 곡선</h3><div id="pl"></div>
-        <div class="lg"><span><i style="background:#c2402f"></i>측압식 P<sub>f</sub>(R)</span><span><i style="background:#0f6e56"></i>하한 30 kN/m²</span><span><i style="background:#1A3A5C"></i>액압 한계 γ<sub>c</sub>·H</span><span><i style="background:#8a5a00"></i>현재 설계 측압</span></div></div>
+      <div class="panel plot"><h3>측압 – 타설 속도 곡선</h3><div id="pl"></div>
+        <div class="lg"><span><i style="background:#c2402f"></i>측압식 P<sub>f</sub>(R)</span><span><i style="background:#0f6e56"></i>하한 30·C<sub>w</sub></span><span><i style="background:#1A3A5C"></i>상한 γ<sub>c</sub>·H</span><span><i style="background:#8a5a00"></i>현재 설계 측압</span></div></div>
       <div class="panel res" id="steps"></div>
       <div class="disc"><b>사용 안내</b> · 이 계산기는 설계 검토를 돕는 참고용 도구입니다. 입력값과 결과의 적정성 확인, 최종 설계에 대한 책임은 사용자에게 있습니다. 오류를 발견하시면 <a href="mailto:laonlee80@naver.com?subject=%5B%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4%5D%20%EB%8F%99%EB%B0%94%EB%A6%AC%203-3%20%EC%9B%B9%20%EA%B3%84%EC%82%B0%EA%B8%B0" style="color:var(--navy);font-weight:700">알려 주세요</a>.</div>
     </div>
@@ -166,12 +169,20 @@ footer.site b{color:var(--ink)} footer.site a{color:var(--navy)}
 <script id="calc">
 /* 예제 3-3 계산 — CalcpadCE 파일 예제3-3_벽체측압_그래프_입력폼.cpd 와 같은 절차 (단위: kN, m) */
 function calcDB33(p){
-  var r = {Pmin:30};
-  r.Pf = function(R){ return p.Cw*p.Cc*(7.2 + 785*R/(p.T + 17.8)); };
+  var r = {};
+  r.condOK = p.Sl <= 175 && p.dv <= 1.2;            /* 경험식 적용 조건 */
+  r.wall = p.Lw >= 2;                               /* 장변 2 m 이상 → 벽체 */
+  r.inRange = r.wall && p.R <= 2.1 && p.H < 4.2;    /* 식 (1.6-3) 적용 범위 */
+  r.Pf = function(R){ return p.Cw*p.Cc*(7.2 + 790*R/(p.T + 18)); };
   r.P = r.Pf(p.R);
+  r.Pmin = 30*p.Cw;
   r.Pmax = p.gc*p.H;
   r.Pd = Math.min(Math.max(r.P, r.Pmin), r.Pmax);
-  r.calcGov = r.P >= r.Pmin;
+  r.Pa = Math.floor(10*r.Pd + 0.5 + 1e-9)/10;       /* 채택값: 소수점 둘째 자리에서 반올림 (x.x5는 올림) */
+  r.z0 = r.Pa/p.gc;
+  r.red = 1 - r.Pa/r.Pmax;
+  r.minOK = r.P >= r.Pmin;
+  r.maxOK = r.P <= r.Pmax;
   return r;
 }
 </script>
@@ -180,29 +191,40 @@ function calcDB33(p){
   var $=WC.$,f=WC.f,v=WC.v,V=WC.V,eq=WC.eq,chk=WC.chk,step=WC.step;
   function run(p){
     var V1=$('verdict');
-    if(!(p.T > -17.8)){ V1.className='verdict err'; V1.innerHTML='<div class="big">입력 확인</div><div class="msg">온도 T는 −17.8℃보다 높아야 합니다.</div>'; $('steps').innerHTML=''; $('pl').innerHTML=''; return {verdict:'ERR'}; }
+    if(!(p.T > -18)){ V1.className='verdict err'; V1.innerHTML='<div class="big">입력 확인</div><div class="msg">온도 T는 −18℃보다 높아야 합니다.</div>'; $('steps').innerHTML=''; $('pl').innerHTML=''; return {verdict:'ERR'}; }
     var r=calcDB33(p);
-    var gov = r.Pd===r.Pmax && r.P>r.Pmax ? '액압 한계 지배' : (r.calcGov ? '계산값 채택' : '최솟값(30) 지배');
-    V1.className='verdict ok';
-    V1.innerHTML='<div class="big">'+f(r.Pd,2)+' kN/m²</div><div class="kv"><span>설계 측압<b>'+gov+'</b></span><span>측압식 계산값<b>'+f(r.P,2)+'</b></span><span>액압 γ<sub>c</sub>·H<b>'+f(r.Pmax,2)+'</b></span>'+(r.Pmax>0?'<span>액압의<b>'+f(r.Pd/r.Pmax*100,1)+'%</b></span>':'')+'</div>';
-    var c=[],lo=[],hi=[]; for(var R=0;R<=4.0001;R+=0.05){ c.push([R,r.Pf(R)]); }
-    WC.plot($('pl'),{series:[{pts:c,color:'#c2402f',width:2.4},{pts:[[0,30],[4,30]],color:'#0f6e56',width:2,dash:'6 4'},{pts:[[0,r.Pmax],[4,r.Pmax]],color:'#1A3A5C',width:2,dash:'6 4'}],
-      marks:[{x:p.R,y:r.Pd,color:'#8a5a00',fillc:'#8a5a00',label:'R = '+f(p.R,2)}],xmin:0,xmax:4,ymin:0,xlabel:'타설속도 R (m/h)',ylabel:'측압 p (kN/m²)',h:340,label:'측압-타설속도 곡선'});
+    var gov = !r.maxOK ? '상한 γc·H 적용' : (r.minOK ? '계산값 채택' : '하한 30·Cw 적용');
+    var scope = r.condOK && r.inRange;
+    var c1 = r.condOK ? '슬럼프 ≤ 175 mm, 다짐깊이 ≤ 1.2 m → 경험식 적용 조건 충족' : (p.Sl > 175 ? '슬럼프 &gt; 175 mm → 액압 p = γ<sub>c</sub>·H (식 1.6-1) 적용 대상' : '다짐깊이 &gt; 1.2 m → 액압 p = γ<sub>c</sub>·H (식 1.6-1) 적용 대상');
+    var c2 = !r.wall ? '장변 &lt; 2 m → 기둥 식 (1.6-2) 적용(식 형태 같음)' : (p.R > 2.1 ? 'R &gt; 2.1 m/h → 식 (1.6-4) 또는 액압 적용 대상(이 계산기 범위 밖)' : (p.H >= 4.2 ? 'H ≥ 4.2 m → 식 (1.6-4) 적용 대상(이 계산기 범위 밖)' : '벽체, R ≤ 2.1 m/h, H &lt; 4.2 m → 식 (1.6-3) 적용'));
+    V1.className='verdict '+(scope?'ok':'err');
+    V1.innerHTML='<div class="big">'+f(r.Pa,1)+' kN/m²</div><div class="kv"><span>설계 채택 측압<b>'+gov+'</b></span><span>측압식 계산값<b>'+f(r.P,2)+'</b></span><span>상한 γ<sub>c</sub>·H<b>'+f(r.Pmax,2)+'</b></span><span>꺾임 깊이 z<sub>0</sub><b>'+f(r.z0,3)+' m</b></span></div>'
+      +(scope?'':'<div class="msg">이 계산기의 식 (1.6-3) 적용 범위를 벗어난 입력입니다. 아래 「공식 선택」의 안내를 확인하세요.</div>');
+    var c=[]; for(var R=0;R<=4.0001;R+=0.05){ c.push([R,r.Pf(R)]); }
+    WC.plot($('pl'),{series:[{pts:c,color:'#c2402f',width:2.4},{pts:[[0,r.Pmin],[4,r.Pmin]],color:'#0f6e56',width:2,dash:'6 4'},{pts:[[0,r.Pmax],[4,r.Pmax]],color:'#1A3A5C',width:2,dash:'6 4'}],
+      marks:[{x:p.R,y:r.Pd,color:'#8a5a00',fillc:'#8a5a00',label:'R = '+f(p.R,2)}],xmin:0,xmax:4,ymin:0,xlabel:'타설 속도 R (m/h)',ylabel:'측압 p (kN/m²)',h:340,label:'측압-타설 속도 곡선'});
     var h='';
-    h+=step('2. 측압 산정','',
-       eq('KDS 측압',V('P')+' = '+V('C','w')+V('C','c')+'·[7.2 + 785'+V('R')+'/('+V('T')+' + 17.8)] = '+f(p.Cw,2)+'·'+f(p.Cc,2)+'·[7.2 + 785×'+f(p.R,2)+'/('+f(p.T,1)+' + 17.8)] = '+v(r.P,4,'kN/m²'))
-      +eq('최솟값(하한)',V('P','min')+' = '+v(30,0,'kN/m²'))
-      +eq('최댓값(액압 한계)',V('P','max')+' = '+V('γ','c')+V('H')+' = '+f(p.gc,2)+' × '+f(p.H,2)+' = '+v(r.Pmax,3,'kN/m²')));
-    h+=step('3. 상·하한 검토 → 설계 측압','',
-       eq('설계 측압',V('P','design')+' = min(max('+V('P')+', '+V('P','min')+'), '+V('P','max')+') = '+v(r.Pd,4,'kN/m²'))
-      +chk(r.calcGov,r.calcGov?'계산값 ≥ 30 kN/m² → 계산값 채택':'계산값 &lt; 30 → 최솟값 지배')
-      +(r.P>r.Pmax?chk(true,'계산값이 액압 한계 γ<sub>c</sub>·H를 넘어 액압 한계를 적용','wip'):''));
-    h+=step('결론','',
-       '<p style="font-size:15px">설계 측압 <b>'+f(r.Pd,2)+' kN/m²</b>'+(r.Pmax>0&&r.Pd<r.Pmax?' — 액압 '+f(r.Pmax,1)+' kN/m² 대비 약 '+f((1-r.Pd/r.Pmax)*100,0)+'% 작습니다.':'')+'</p>');
+    h+=step('Step 1: 공식 선택','KDS 21 50 00:2024 1.6.3', chk(r.condOK,c1,r.condOK?'ok':'wip')+chk(r.inRange,c2,r.inRange?'ok':'wip'));
+    h+=step('Step 2: 수치 대입','',
+       eq('대괄호 항','7.2 + 790'+V('R')+'/('+V('T')+' + 18) = 7.2 + 790×'+f(p.R,2)+'/('+f(p.T,1)+' + 18) = '+v(7.2+790*p.R/(p.T+18),4))
+      +eq('측압(계산값)',V('P')+' = '+V('C','w')+V('C','c')+'·[ ] = '+f(p.Cw,2)+' × '+f(p.Cc,2)+' × '+f(7.2+790*p.R/(p.T+18),4)+' = '+v(r.P,4,'kN/m²')));
+    h+=step('Step 3: 하한 검토','',
+       eq('하한',V('P','min')+' = 30·'+V('C','w')+' = '+v(r.Pmin,2,'kN/m²'))
+      +chk(r.minOK,r.minOK?'P ≥ 30·C<sub>w</sub> → 하한 충족':'P &lt; 30·C<sub>w</sub> → 하한 30·C<sub>w</sub> 적용',r.minOK?'ok':'wip'));
+    h+=step('Step 4: 상한 검토','',
+       eq('상한(액압)',V('P','max')+' = '+V('γ','c')+V('H')+' = '+f(p.gc,2)+' × '+f(p.H,2)+' = '+v(r.Pmax,3,'kN/m²'))
+      +chk(r.maxOK,r.maxOK?'P ≤ γ<sub>c</sub>·H → 상한 이내':'P &gt; γ<sub>c</sub>·H → 상한 γ<sub>c</sub>·H 적용',r.maxOK?'ok':'wip'));
+    h+=step('Step 5: 설계 측압 확정','',
+       eq('설계 측압(계산값)',V('P','design')+' = min(max('+V('P')+', '+V('P','min')+'), '+V('P','max')+') = '+v(r.Pd,4,'kN/m²'))
+      +eq('설계 채택값',V('P','a')+' = '+v(r.Pa,1,'kN/m²')+' <span class="note">(소수점 둘째 자리에서 반올림)</span>')
+      +eq('꺾임 깊이',V('z','0')+' = '+V('P','a')+'/'+V('γ','c')+' = '+f(r.Pa,1)+' / '+f(p.gc,2)+' = '+v(r.z0,3,'m')));
+    h+=step('채택값','',
+       '<p style="font-size:15px">설계 채택 측압 <b>'+f(r.Pa,1)+' kN/m²</b> (계산값 '+f(r.Pd,2)+' kN/m², 꺾임 깊이 z<sub>0</sub> = '+f(r.z0,3)+' m)'+(r.Pmax>0&&r.Pa<r.Pmax?' — 액압 '+f(r.Pmax,1)+' kN/m²보다 약 '+f(r.red*100,0)+'% 작습니다.':'')+'</p>'
+      +'<p class="note">실제 재료량은 부재 규격·간격·처짐 검토로 정해지므로 하중 감소율이 곧 재료비 절감률은 아닙니다.</p>');
     $('steps').innerHTML=h;
-    return {verdict:gov};
+    return {verdict:scope?gov:'범위 밖'};
   }
-  WC.init({id:'3.3',fields:{Cw:{def:'1.0'},Cc:{def:'1.0'},R:{def:'1.5'},T:{def:'20',any:true,min:-17.5},gc:{def:'24'},H:{def:'3.0'}},run:run});
+  WC.init({id:'3-3',fields:{Lw:{def:'2.0'},H:{def:'3.0'},R:{def:'1.5'},T:{def:'20',any:true,min:-17.9},Cc:{def:'1.0'},gc:{def:'24'},Cw:{def:'1.0'},Sl:{def:'150'},dv:{def:'1.2'}},run:run});
 })();
 </script>
 
