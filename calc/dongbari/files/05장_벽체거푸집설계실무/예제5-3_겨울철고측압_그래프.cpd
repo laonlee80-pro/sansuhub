@@ -1,9 +1,10 @@
-'<h1>예제 5-3 겨울철 고측압 조건</h1>
+'<h1 style="font-size:15pt">예제 5-3 겨울철 고측압 조건</h1>
 '<hr/>
-'원고 절차: 주어진 조건 → Step 1 공식 조건 확인 → Step 2 측압 계산 → Step 3 최댓값·최솟값 검토 → 최종 결과 → 실무 팁(주의사항)
-'저온(T = 5℃) + 지연형 감수제(Cc = 1.2, 표 1.6-2) → 측압 급증. 조건 ① 식 (1.6-3). 응결 지연이 큰 배합은 1.6.3(5)에 따라 측압 증가 여부를 따로 검토.
+'원고 절차: 주어진 조건 → Step 1 공식 조건 확인 → Step 2 측압 계산 → Step 3 최댓값·최솟값 검토 → 채택값 → 실무 팁(주의사항)
+'저온(T = 5℃) + 지연형 감수제(Cc = 1.2, 표 1.6-2) → 측압 급증. 가.(식 1.6-3). 응결 지연이 큰 배합은 1.6.3(5)에 따라 측압 증가 여부를 따로 검토.
 #deg
-'<h2>주어진 조건</h2>
+'<h2 style="font-size:12pt; font-weight:bold">주어진 조건</h2>
+'<div style="margin-left:22pt">
 '벽체 높이 : 'h = 3.8m
 '타설 속도(m/h, 숫자, 겨울철 공기 단축 요청) : 'R = 2.0
 '콘크리트 온도(℃, 숫자, 겨울철) : 'T = 5
@@ -11,35 +12,49 @@
 '단위중량계수 : 'Cw = 1.0
 '시멘트계수(지연형 감수제, 표 1.6-2) : 'Cc = 1.2
 '적용조건: 슬럼프 ≤ 175 mm, 내부진동다짐
-'<h2>Step 1: 공식 조건 확인</h2>
+'</div>
+'<div style="margin-left:22pt; margin-top:6pt; margin-bottom:6pt; text-align:center">
+'<img src="./Images/fig_5-5.png" alt="그림 5-5" style="width:400pt; max-width:100%">
+'<p style="margin:4pt 0 0 0; font-size:90%"><b>그림 5-5</b> &nbsp;벽체 측압 분포 — p<sub>max</sub> ≈ γH, 거의 삼각형 분포 (원고 조건)</p>
+'</div>
+'<h2 style="font-size:12pt; font-weight:bold">Step 1: 공식 조건 확인</h2>
+'<div style="margin-left:22pt">
 #if R ≤ 2.1
-  '<b>R ≤ 2.1 m/h</b>
+  '<p><b>R ≤ 2.1 m/h</b></p>
 #else
-  '<b>R > 2.1 m/h → 조건 ① 범위 밖</b>
+  '<p><b>R > 2.1 m/h → 가.(식 1.6-3) 범위 밖</b></p>
 #end if
 #if h < 4.2m
-  '<b>h < 4.2 m → 조건 ①, 식 p = Cw·Cc·[7.2 + 790R/(T+18)]</b>
+  '<p><b>h < 4.2 m → 가.(식 1.6-3) p = Cw·Cc·[7.2 + 790R/(T+18)]</b></p>
 #else
-  '<b>h ≥ 4.2 m → 식 (1.6-4) 적용 대상</b>
+  '<p><b>h ≥ 4.2 m → 식 (1.6-4) 적용 대상</b></p>
 #end if
-'<h2>Step 2: 측압 계산</h2>
+'</div>
+'<h2 style="font-size:12pt; font-weight:bold">Step 2: 측압 계산</h2>
+'<div style="margin-left:22pt">
 '괄호 안 [7.2 + 790R/(T+18)] : 'k = 7.2 + 790*R/(T + 18)
 'KDS 측압 : 'p = Cw*Cc*k*1kN/m^2
-'<h2>Step 3: 최댓값·최솟값 검토</h2>
+'</div>
+'<h2 style="font-size:12pt; font-weight:bold">Step 3: 최댓값·최솟값 검토</h2>
+'<div style="margin-left:22pt">
 '최댓값(정수압 γc·h) : 'p_max = gc*h|kN/m^2
 '최솟값(30·Cw) : 'p_min = 30*Cw*1kN/m^2
 #if p ≤ p_max
-  '<b>계산값 p ≤ 최댓값 γc·h → 계산값 적용</b>
+  '<p><b>계산값 p ≤ 최댓값 γc·h → 계산값 적용</b></p>
 #else
-  '<b>계산값 p > γc·h → 정수압 적용</b>
+  '<p><b>계산값 p > γc·h → 정수압 적용</b></p>
 #end if
 '설계 측압 : 'p_design = min(max(p ; p_min) ; p_max)|kN/m^2
-'<h3>참고 그래프 — 온도별 측압 비교 (R = 2.0)</h3>
+'</div>
+'<h3 style="font-size:12pt; font-weight:bold">참고 그래프 — 온도별 측압 비교 (R = 2.0)</h3>
+'<div style="margin-left:22pt">
+#hide
 pT(T) = Cc*(7.2 + 790*2.0/(T + 18))*1kN/m^2
 pmx(T) = gc*h
 PlotWidth = 500
 PlotHeight = 300
 PlotSVG = 1
+#show
 '<div style="display:flex; align-items:center">
 '<div style="writing-mode:vertical-rl; text-orientation:mixed; text-align:center"><b>측압 p (kN/m²)</b></div>
 '<div>
@@ -47,15 +62,21 @@ $Plot{pT(T) & pmx(T) @ T = 0 : 30}
 '</div>
 '</div>
 '<p style="width:540px; text-align:center; margin:0"><b>콘크리트 온도 T (℃)</b></p>
-'<h2>최종 결과 (원고 조건 기준)</h2>
+'<p style="font-size:90%; margin:4pt 0 0 0">빨강: 경험식 p = Cc·[7.2 + 790R/(T+18)] (R = 2.0 m/h) &nbsp;·&nbsp; 초록: 상한(액압) γc·H</p>
+'</div>
+'<h2 style="font-size:12pt; font-weight:bold">채택값 (원고 조건 기준)</h2>
+'<div style="margin-left:22pt">
 '설계 측압 pmax = 91.1 kN/m² (계산값 ≈ 정수압 91.2 kN/m² 수준).
-'<h2>실무 팁</h2>
+'</div>
+'<h2 style="font-size:12pt; font-weight:bold">실무 팁</h2>
+'<div style="margin-left:22pt">
 '• 겨울철 + 지연제 조합은 측압을 크게 증가시킨다(Cc = 1.2 적용).
 '• 같은 조건에서 여름철(T = 25℃)이면:
 '여름철 측압(T = 25℃) : 'p_25 = Cw*Cc*(7.2 + 790*R/(25 + 18))*1kN/m^2
 '겨울철/여름철 증가율 : 'r_inc = p/p_25 - 1
-'• 겨울철 측압은 여름철보다 크게 증가하므로 거푸집널·장선·멍에·타이를 다시 검토한다.
+'• 겨울철(91.1 kN/m²)은 여름철(52.7 kN/m²)보다 약 73% 크다 → 거푸집널·장선·멍에·타이를 다시 검토한다.
+'</div>
 
-'__FOOTER_SANSUHUB__
+'<!--__FOOTER_SANSUHUB__-->
 '<hr/>
-'<p style="font-size:80%; color:#888">© 2026 산수허브 · <b>sansuhub.com</b> — 본 계산은 교육·검토 보조용이며, 설계 책임은 사용자(기술자)에게 있습니다. 무단 복제·재배포 금지.</p>
+'<p style="font-size:80%; color:#888">© 2026 산수허브 · <b>sansuhub.kr</b> — 본 계산은 교육·검토 보조용이며, 설계 책임은 사용자(기술자)에게 있습니다. 무단 복제·재배포 금지.</p>
