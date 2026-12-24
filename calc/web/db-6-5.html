@@ -161,6 +161,9 @@ footer.site b{color:var(--ink)} footer.site a{color:var(--navy)}
       <div id="verdict" class="verdict"></div>
       <div class="panel plot"><h3>부재별 검토비</h3><div id="pl"></div>
         <div class="lg"><span><i style="background:#1A3A5C"></i>검토비 1.0 이하</span><span><i style="background:#c2402f"></i>1.0 초과 (재검토)</span></div></div>
+      <div class="panel plot"><h3>서포트 간격에 따른 압축력</h3><div id="pl2"></div>
+        <div class="lg"><span><i style="background:#1A3A5C"></i>압축력 P = P<sub>d</sub>·ℓ<sub>2</sub>·ℓ<sub>3</sub></span><span><i style="background:#c2402f"></i>허용압축력 13.3 kN</span><span><i style="background:#8a5a00"></i>멍에(100×150) 한계 간격</span><span><i style="background:#0f6e56"></i>현재 서포트 간격</span></div></div>
+      <div class="panel plot"><h3>예제 그림 <span style="font-weight:400;color:var(--mute);font-size:13px">책의 원고 조건으로 그린 그림입니다 (입력값을 바꿔도 그림은 바뀌지 않습니다)</span></h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start"><figure style="margin:0"><img src="../dongbari/forms/06%EC%9E%A5_%EC%8A%AC%EB%9E%98%EB%B8%8C%EA%B1%B0%ED%91%B8%EC%A7%91%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/Images/fig_6-7.png" alt="그림 6-7 슬래브 거푸집 배치 — 장선 간격 a·멍에 간격 b·서포트 간격 c" loading="lazy" width="1181" height="716" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption style="font-size:13.5px;color:var(--sub);margin-top:6px;text-align:center"><b style="color:var(--ink)">그림 6-7</b> 슬래브 거푸집 배치 — 장선 간격 a·멍에 간격 b·서포트 간격 c</figcaption></figure><figure style="margin:0"><img src="../dongbari/forms/06%EC%9E%A5_%EC%8A%AC%EB%9E%98%EB%B8%8C%EA%B1%B0%ED%91%B8%EC%A7%91%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/Images/fig_6-8.png" alt="그림 6-8 슬래브 거푸집 단면 — 층고와 서포트 사용길이" loading="lazy" width="1181" height="757" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption style="font-size:13.5px;color:var(--sub);margin-top:6px;text-align:center"><b style="color:var(--ink)">그림 6-8</b> 슬래브 거푸집 단면 — 층고와 서포트 사용길이</figcaption></figure></div></div>
       <div class="panel res" id="steps"></div>
       <div class="disc"><b>사용 안내</b> · 이 계산기는 설계 검토를 돕는 참고용 도구입니다. 입력값과 결과의 적정성 확인, 최종 설계에 대한 책임은 사용자에게 있습니다. 오류를 발견하시면 <a href="mailto:laonlee80@naver.com?subject=%5B%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4%5D%20%EB%8F%99%EB%B0%94%EB%A6%AC%206-5%20%EC%9B%B9%20%EA%B3%84%EC%82%B0%EA%B8%B0" style="color:var(--navy);font-weight:700">알려 주세요</a>.</div>
     </div>
@@ -242,6 +245,11 @@ function calcDB65(p){
       {g:'장선 60×90',n:'휨',v:r.e2b},{g:'장선 60×90',n:'전단',v:r.e2v},{g:'장선 60×90',n:'처짐',v:r.e2d},
       {g:'멍에 100×150',n:'휨',v:r.e3b},{g:'멍에 100×150',n:'전단',v:r.e3v},{g:'멍에 100×150',n:'처짐',v:r.e3d},
       {g:'파이프 서포트',n:'압축력',v:r.eta}]);
+    var x1=Math.max(1800,Math.ceil(p.L3/200)*200+200), kq=r.Pd*p.L2/1e6;
+    WC.plot($('pl2'),{series:[{pts:[[0,0],[x1,kq*x1]],color:'#1A3A5C',width:2.6},{pts:[[0,r.Pa],[x1,r.Pa]],color:'#c2402f',width:2,dash:'6 4'},
+        {pts:[[r.L3lim,0],[r.L3lim,Math.max(r.Pa*1.15,kq*x1)]],color:'#8a5a00',width:2,dash:'3 4'}],
+      marks:[{x:p.L3,y:r.Pact,color:r.ok3&&r.okS?'#0f6e56':'#c2402f',fillc:r.ok3&&r.okS?'#0f6e56':'#c2402f',label:f(r.Pact,2)+' kN'}],
+      xmin:0,xmax:x1,ymin:0,xlabel:'서포트 간격 ℓ₃ (mm) — 압축력 조건 '+f(r.L3c,0)+' mm, 멍에 한계 '+f(r.L3lim,0)+' mm',ylabel:'서포트 압축력 (kN)',h:300,label:'서포트 간격-압축력 그래프'});
     var kinds=[]; if(r.k1)kinds.push('1종(1,800~3,200)'); if(r.k2)kinds.push('2종(2,000~3,400)'); if(r.k3)kinds.push('3종(2,400~3,800)'); if(r.k4)kinds.push('4종(2,600~4,000)');
     var kmsg = r.L < 1800 ? '1종 최소 길이 미만 → 짧은 제품 자료 확인 또는 다른 지지방식' : (r.L > 4000 ? '4종 최대 길이 초과 → 다른 지지방식 선정(시스템 동바리)' : 'KS F 8001:2022 '+kinds.join(' · ')+' mm 범위 안');
     var h='';

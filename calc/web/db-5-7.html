@@ -160,6 +160,9 @@ footer.site b{color:var(--ink)} footer.site a{color:var(--navy)}
       <div id="verdict" class="verdict"></div>
       <div class="panel plot"><h3>부재별 검토비</h3><div id="pl"></div>
         <div class="lg"><span><i style="background:#1A3A5C"></i>검토비 1.0 이하</span><span><i style="background:#c2402f"></i>1.0 초과 (재검토)</span></div></div>
+      <div class="panel plot"><h3>벽체 측압 분포</h3><div id="pl2"></div>
+        <div class="lg"><span><i style="background:#1A3A5C"></i>설계 측압 p(z) = min(γ<sub>c</sub>·z, p)</span><span><i style="background:#c2402f"></i>정수압 γ<sub>c</sub>·z</span><span><i style="background:#8a5a00"></i>꺾임 위치</span></div></div>
+      <div class="panel plot"><h3>예제 그림 <span style="font-weight:400;color:var(--mute);font-size:13px">책의 원고 조건으로 그린 그림입니다 (입력값을 바꿔도 그림은 바뀌지 않습니다)</span></h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start"><figure style="margin:0"><img src="../dongbari/forms/05%EC%9E%A5_%EB%B2%BD%EC%B2%B4%EA%B1%B0%ED%91%B8%EC%A7%91%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/Images/fig_5-14.png" alt="그림 5-14 벽체 거푸집 단면 (a = 300, b = 400, c = 800 mm)" loading="lazy" width="1181" height="793" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption style="font-size:13.5px;color:var(--sub);margin-top:6px;text-align:center"><b style="color:var(--ink)">그림 5-14</b> 벽체 거푸집 단면 (a = 300, b = 400, c = 800 mm)</figcaption></figure><figure style="margin:0"><img src="../dongbari/forms/05%EC%9E%A5_%EB%B2%BD%EC%B2%B4%EA%B1%B0%ED%91%B8%EC%A7%91%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/Images/fig_5-15.png" alt="그림 5-15 벽체 거푸집 입면 배치" loading="lazy" width="1181" height="700" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption style="font-size:13.5px;color:var(--sub);margin-top:6px;text-align:center"><b style="color:var(--ink)">그림 5-15</b> 벽체 거푸집 입면 배치</figcaption></figure></div></div>
       <div class="panel res" id="steps"></div>
       <div class="disc"><b>사용 안내</b> · 이 계산기는 설계 검토를 돕는 참고용 도구입니다. 입력값과 결과의 적정성 확인, 최종 설계에 대한 책임은 사용자에게 있습니다. 버팀대·앵커는 이 계산에 들어 있지 않습니다. 오류를 발견하시면 <a href="mailto:laonlee80@naver.com?subject=%5B%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4%5D%20%EB%8F%99%EB%B0%94%EB%A6%AC%205-7%20%EC%9B%B9%20%EA%B3%84%EC%82%B0%EA%B8%B0" style="color:var(--navy);font-weight:700">알려 주세요</a>.</div>
     </div>
@@ -244,6 +247,11 @@ function calcDB57(p){
       {g:'수직장선 60×90',n:'휨',v:r.ejb},{g:'수직장선 60×90',n:'전단',v:r.ejs},{g:'수직장선 60×90',n:'처짐',v:r.ejd},
       {g:'수평멍에 □60×60',n:'휨',v:r.ewb},{g:'수평멍에 □60×60',n:'전단',v:r.ews},{g:'수평멍에 □60×60',n:'처짐',v:r.ewd},
       {g:'타이 Φ16',n:'인장',v:r.et}]);
+    var z0=r.pd/p.gc, zb=Math.min(z0,p.h);
+    WC.plot($('pl2'),{series:[{pts:[[0,p.h],[p.gc*zb,p.h-zb],[r.pd,p.h-zb],[r.pd,0]],color:'#1A3A5C',width:2.6,fill:'rgba(26,58,92,.10)'},
+        {pts:[[0,p.h],[r.pmax,0]],color:'#c2402f',width:2,dash:'6 4'}],
+      marks:[{x:r.pd,y:Math.max(p.h-zb,0),color:'#8a5a00',fillc:'#8a5a00',label:'p = '+f(r.pd,1)+' kN/m²'}],
+      xmin:0,ymin:0,ymax:p.h,xlabel:'측압 p (kN/m²) — 꺾임 깊이 z₀ = p/γc = '+f(z0,3)+' m',ylabel:'바닥에서의 높이 (m)',h:320,label:'벽체 측압 분포 그래프'});
     var c0 = p.R > 2.1 ? 'R &gt; 2.1 m/h → 식 (1.6-3) 범위 밖' : (p.h >= 4.2 ? 'h ≥ 4.2 m → 식 (1.6-4) 적용 대상(예제 5-2)' : 'R ≤ 2.1 m/h, h &lt; 4.2 m → 식 (1.6-3)');
     var h='';
     h+=step('Step 1: 측압 산정','KDS 21 50 00:2024 1.6.3',
