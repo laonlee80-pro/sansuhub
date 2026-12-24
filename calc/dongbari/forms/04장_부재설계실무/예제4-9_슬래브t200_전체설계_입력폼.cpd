@@ -44,12 +44,13 @@
 '<div style="margin-left:22pt">
 '콘크리트 고정하중 : 'D_c = γ_c*t|kN/m^2
 '고정하중 합계 : 'DL = D_c + D_f|kN/m^2
-'설계 연직하중(D + L_i) : 'q = DL + L_i|kN/m^2
-#if q ≥ 5kN/m^2
-  '<p><b>q ≥ 5.0 kN/m² (최소 연직하중, 1.6.2(5)) 만족</b></p>
+'고정 + 작업하중(D + L_i) : 'q_0 = DL + L_i|kN/m^2
+#if q_0 ≥ 5kN/m^2
+  '<p><b>D + L_i ≥ 5.0 kN/m² (최소 연직하중, 1.6.2(5)) 만족</b></p>
 #else
-  '<p><b>최소 연직하중 5.0 kN/m² 적용</b></p>
+  '<p><b>D + L_i < 5.0 kN/m² → 최소 연직하중 5.0 kN/m² 적용</b></p>
 #end if
+'설계 연직하중(D + L_i와 최소 5.0 kN/m² 중 큰 값) : 'q = max(q_0 ; 5kN/m^2)|kN/m^2
 '※ 충격은 작업하중에 포함되므로 따로 더하지 않는다.
 '</div>
 '<h2 style="font-size:12pt; font-weight:bold">Step 2: 합판 설계 (장선 간격 결정)</h2>

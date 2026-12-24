@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo-symbol.svg">
+<title>벽체 거푸집 종합 설계 웹 계산기 · 동바리 예제 5-7 | 산수허브</title>
+<meta name="description" content="KDS 21 50 00:2024 측압식으로 벽체 측압을 구하고 거푸집널·수직장선·수평멍에·타이를 차례로 검토. 타설 속도와 간격을 바꾸면 검토비가 바로 계산됩니다.">
+<style>
+:root{--navy:#1A3A5C;--navy-d:#12293f;--navy-50:#eef3f8;--teal:#7FC4D4;--ink:#1b2530;--sub:#46525e;--mute:#6b7682;--line:#dfe3e8;--bg:#f4f6f8;--soft:#f4f6f8;--accent:#1A3A5C;
+--ok:#0f6e56;--ok-bg:#e3f4ee;--wip:#8a5a00;--wip-bg:#fdf1d8;--plan:#55606b;--plan-bg:#eceff2;--adv:#8c2a2a;--adv-bg:#fbe9e9;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-ok{color:var(--ok);background:var(--ok-bg)}.b-wip{color:var(--wip);background:var(--wip-bg)}.b-plan{color:var(--plan);background:var(--plan-bg)}
+.tag{display:inline-block;font-size:12.5px;color:var(--sub);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.5}
+.tag.cd{color:var(--navy);background:var(--navy-50);border-color:#cfdceb;font-weight:600}
+.lv{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.lv-b{color:var(--ok);background:var(--ok-bg)}.lv-a{color:var(--wip);background:var(--wip-bg)}.lv-c{color:var(--adv);background:var(--adv-bg)}
+footer.site{margin-top:60px;background:#fff;border-top:1px solid var(--line);padding:30px 0 46px;font-size:14px;color:var(--sub)}
+footer.site .fi{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer.site b{color:var(--ink)} footer.site a{color:var(--navy)}
+
+.gnav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.gnav-in{max-width:1080px;margin:0 auto;padding:0 20px;min-height:60px;display:flex;align-items:center;gap:4px}
+.gnav .brand{font-weight:800;font-size:17px;letter-spacing:-.3px;margin-right:14px}
+.gmenu{display:flex;gap:0;flex-wrap:wrap;margin-left:auto;align-items:center}
+.navtoggle{display:none;flex-direction:column;justify-content:center;gap:4px;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;padding:0 11px}
+.navtoggle span{display:block;height:2px;background:var(--ink);border-radius:2px}
+.gitem{position:relative}
+.gitem>a{display:inline-flex;align-items:center;font-size:15px;color:var(--sub);padding:16px 11px;border-radius:7px;white-space:nowrap;cursor:pointer}
+.gitem>a:hover{color:var(--ink)}
+.gitem.on>a{color:var(--accent);font-weight:700}
+.caret{font-size:9px;opacity:.55;margin-left:4px}
+.submenu{position:absolute;top:100%;left:0;min-width:184px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 22px rgba(20,30,40,.10);padding:6px;display:none;z-index:40}
+.gitem:hover .submenu,.gitem.open .submenu{display:block}
+.submenu a{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink);padding:9px 12px;border-radius:7px;white-space:nowrap}
+.submenu a:hover{background:var(--soft);color:var(--accent)}
+.brandimg{height:32px;display:block}
+@media(max-width:720px){.gnav-in{flex-wrap:wrap;padding:8px 16px}.navtoggle{display:flex;margin-left:auto}.gmenu{margin-left:0;width:100%;flex-direction:column;align-items:stretch;display:none;padding-bottom:6px}.gnav.open .gmenu{display:flex}.gitem{position:static}.gitem>a{padding:12px 8px;justify-content:space-between;font-size:16px}.submenu{position:static;box-shadow:none;border:none;border-radius:0;padding:0 0 4px 16px;min-width:0}.submenu a{padding:10px 12px;font-size:15px}}
+
+.crumb{font-size:13.5px;color:var(--mute);padding:22px 0 0}
+.crumb a{color:var(--navy)}
+.pagehead{padding:8px 0 18px}
+.pagehead h1{font-size:clamp(23px,3.6vw,30px);letter-spacing:-.02em;line-height:1.35}
+.pagehead p{color:var(--sub);margin-top:6px;max-width:760px}
+.pagehead .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.guide{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;margin-bottom:16px}
+.guide summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 10px;padding:13px 16px;font-size:15px;flex-wrap:wrap}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary b{color:var(--navy)}
+.guide summary .tg{margin-left:auto;font-size:14px;color:var(--navy);font-weight:700;white-space:nowrap}
+.guide[open] summary .tg::after{content:" ▴"}.guide:not([open]) summary .tg::after{content:" ▾"}
+.guide ol{padding:2px 16px 14px 36px;color:var(--sub);font-size:15px;display:grid;gap:6px}
+.guide ol b{color:var(--ink)}
+.guide .dl{display:inline-block;margin:0 16px 16px;font-size:14px;font-weight:700;color:var(--navy);border:1.5px solid var(--navy);border-radius:8px;padding:8px 14px}
+.guide .dl:hover{background:var(--navy-50)}
+.notice{background:var(--wip-bg);color:#5c3d00;border-radius:10px;padding:11px 16px;font-size:14.5px;margin-bottom:16px}
+.filters{display:flex;flex-direction:column;gap:10px;padding:4px 0 6px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{border:0;background:transparent;font:inherit;font-size:14.5px;padding:8px 14px;border-radius:8px;color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+.chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;color:var(--sub);cursor:pointer;white-space:nowrap;flex:none}
+.chips button.on{border-color:var(--navy);color:var(--navy);font-weight:700;background:var(--navy-50)}
+.frow{display:flex;gap:10px;align-items:center}
+.fsearch{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:#fff}
+.fsearch:focus{outline:2px solid var(--navy);border-color:transparent}
+.cnt{font-size:14px;color:var(--sub);white-space:nowrap}.cnt b{color:var(--navy)}
+.group{margin-top:18px}
+.group>h2{font-size:16px;display:flex;align-items:center;gap:8px;padding:8px 2px}
+.group>h2 small{font-size:13px;color:var(--mute);font-weight:400}
+.list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.thead,.item .main{display:grid;grid-template-columns:70px minmax(0,1fr) 150px 120px 252px;align-items:center;gap:14px;padding:0 18px}
+.thead{font-size:13px;color:var(--mute);font-weight:600;background:#fafbfc;border-bottom:1px solid var(--line);height:40px}
+.item{border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.item:last-child{border-bottom:0}
+.item .main{min-height:62px;padding-top:10px;padding-bottom:10px}
+.item:hover .main{background:#fafcfe}
+.item.hl .main{background:#fff9e6}
+.code{font:600 13px ui-monospace,Consolas,monospace;color:var(--navy)}
+.title{font-weight:600;font-size:15.5px;line-height:1.45}
+.title .tag{font-weight:400;margin-left:6px;font-size:12px;padding:1px 7px}
+.c3,.c4{font-size:14px;color:var(--sub)}
+.c4.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 12px;border-radius:8px;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.act.sec{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.act.sec:hover{border-color:var(--navy);color:var(--navy)}
+.act.sec[aria-expanded=true]{background:var(--navy-50);border-color:#cfdceb;color:var(--navy)}
+.act.pri{background:var(--navy);color:#fff;border:0}
+.act.pri:hover{background:var(--navy-d)}
+.mmeta{display:none}
+.detail{display:none;background:#fbfcfd;border-top:1px dashed var(--line);padding:18px 18px 20px 102px}
+.item.open .detail{display:block}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+.dgrid dt{font-size:12.5px;color:var(--mute);font-weight:600}
+.dgrid dd{font-size:14.5px;margin-top:2px}
+.dgrid .w3{grid-column:1/-1}.dgrid .w2{grid-column:span 2}
+.dfoot{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:14px;align-items:center}
+.dfoot a{color:var(--navy);font-weight:700}
+.dfoot .fn{color:var(--mute);font-size:13px;word-break:break-all}
+.empty{display:none;padding:28px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:12px;margin-top:18px}
+.empty a{color:var(--navy);font-weight:700}
+@media(max-width:900px){
+  .thead{display:none}
+  .list{background:transparent;border:0;border-radius:0;display:grid;gap:10px;overflow:visible}
+  .item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .item:last-child{border-bottom:1px solid var(--line)}
+  .item .main{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px}
+  .item .main .code,.item .main .c3,.item .main .c4{display:none}
+  .title{font-size:16.5px}
+  .mmeta{display:flex;gap:6px;flex-wrap:wrap}
+  .acts{justify-content:stretch;margin-top:4px}
+  .act{flex:1;height:44px;font-size:14.5px}
+  .detail{padding:16px}
+  .dgrid{grid-template-columns:1fr 1fr}
+  .dgrid .w2{grid-column:1/-1}
+}
+@media(max-width:480px){.seg{width:100%}.seg button{flex:1;padding:8px 6px;font-size:14px}.seg .lg{display:none}}
+@media(max-width:360px){.acts{flex-direction:column}}
+</style>
+<script src="../../assets/analytics.js" defer></script>
+<style id="mem-off">.gitem.off>span{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#a3abb3;padding:16px 11px;cursor:default;white-space:nowrap}.gitem.off small{font-size:11px;border:1px solid #d5dae0;border-radius:5px;padding:0 6px}.btn.off,.off-link{opacity:.45;pointer-events:none;cursor:default}@media(max-width:720px){.gitem.off>span{padding:12px 8px;font-size:16px}}</style>
+<link rel="stylesheet" href="../../assets/webcalc.css">
+<script src="../../assets/webcalc.js"></script>
+</head>
+<body>
+<nav class="gnav"><div class="gnav-in"><a class="brand" href="../../index.html"><img class="brandimg" src="../../assets/logo-h.svg" alt="산수허브"></a><button class="navtoggle" type="button" aria-label="메뉴" aria-expanded="false"><span></span><span></span><span></span></button><div class="gmenu"><div class="gitem"><a href="../../index.html">홈</a></div><div class="gitem has-sub"><a href="../../books/">전자책<span class="caret">▾</span></a><div class="submenu"><a href="../../books/">6권 시리즈 소개</a></div></div><div class="gitem has-sub on"><a href="../../calc/">계산도구<span class="caret">▾</span></a><div class="submenu"><a href="../../calc/">계산도구 전체</a><a href="../../calc/dongbari/">거푸집동바리 설계</a><a href="../../calc/rc/">콘크리트 구조부재설계 실무</a></div></div><div class="gitem has-sub"><a href="../../forms/">자료실<span class="caret">▾</span></a><div class="submenu"><a href="../../forms/">양식·체크리스트</a><a href="../../forms/rc-series/">콘크리트 부재설계 실무</a></div></div><div class="gitem has-sub"><a href="../../errata/">업데이트<span class="caret">▾</span></a><div class="submenu"><a href="../../errata/">법규 개정 공지</a><a href="../../errata/">정오표</a></div></div><div class="gitem off"><span aria-disabled="true">멤버십 <small>준비 중</small></span></div><div class="gitem has-sub"><a href="../../about/">소개<span class="caret">▾</span></a><div class="submenu"><a href="../../about/">발행처 소개</a><a href="../../about/">문의·피드백</a></div></div></div></div></nav>
+<main class="wrap">
+  <div class="crumb"><a href="../../index.html">홈</a> › <a href="../index.html">계산도구</a> › <a href="../dongbari/#ex5-7">거푸집동바리 설계</a> › 웹 계산기</div>
+  <div class="wc-head">
+    <h1>예제 5-7 표준 벽체 거푸집 종합 설계 — 거푸집널·장선·멍에·타이 <span style="font-weight:400;color:var(--mute);font-size:.7em">웹 계산기</span></h1>
+    <p>KDS 21 50 00:2024 식 (1.6-3)으로 측압을 구하고, 거푸집널(간격 a) → 수직장선(간격 b) → 수평멍에(간격 c) → 타이를 단순보로 차례로 검토합니다. 타설 속도와 간격을 바꾸면 검토비가 바로 바뀝니다. 계산 절차는 CalcpadCE 예제 파일 5-7과 같습니다.</p>
+    <div class="row"><span class="tag cd">동바리 05장</span><span class="vtag" title="같은 입력을 CalcpadCE 예제 파일의 계산식과 웹 계산기에 넣어 결과를 대조했습니다">✓ CalcpadCE 예제 파일과 대조 검증</span></div>
+  </div>
+  <div class="wc">
+    <form class="panel inp" autocomplete="off" onsubmit="return false">
+      <h2>주어진 조건</h2>
+      <div class="fld"><label for="h">벽체 높이<i>h</i></label><span class="ib"><input id="h" inputmode="decimal" value="3.6"><span class="u">m</span></span></div>
+      <div class="fld"><label for="gc">콘크리트 단위중량<i>γ<sub>c</sub></i></label><span class="ib"><input id="gc" inputmode="decimal" value="24"><span class="u">kN/m³</span></span></div>
+      <div class="fld"><label for="T">콘크리트 온도<i>T</i></label><span class="ib"><input id="T" inputmode="decimal" value="20"><span class="u">℃</span></span></div>
+      <div class="fld"><label for="R">타설 속도<i>R</i></label><span class="ib"><input id="R" inputmode="decimal" value="1.5"><span class="u">m/h</span></span></div>
+      <div class="fld"><label for="Cw">단위중량계수<i>C<sub>w</sub></i></label><span class="ib"><input id="Cw" inputmode="decimal" value="1.0"><span class="u">–</span></span></div>
+      <div class="fld"><label for="Cc">시멘트계수<i>C<sub>c</sub></i></label><span class="ib"><input id="Cc" inputmode="decimal" value="1.0"><span class="u">–</span></span></div>
+      <div class="fld"><label for="tp">합판 두께<i>t<sub>p</sub></i></label><span class="ib"><input id="tp" inputmode="decimal" value="18"><span class="u">mm</span></span></div>
+      <div class="fld"><label for="a">장선 간격<i>a</i></label><span class="ib"><input id="a" inputmode="decimal" value="300"><span class="u">mm</span></span></div>
+      <div class="fld"><label for="b">멍에 간격(타이 수직)<i>b</i></label><span class="ib"><input id="b" inputmode="decimal" value="400"><span class="u">mm</span></span></div>
+      <div class="fld"><label for="c">타이 수평 간격<i>c</i></label><span class="ib"><input id="c" inputmode="decimal" value="800"><span class="u">mm</span></span></div>
+      <div class="ibtns"><button type="button" class="b2" id="reset">기본값</button><button type="button" class="b2" id="share">링크 복사</button><button type="button" class="b2" id="print">인쇄·PDF</button></div>
+      <div class="ibtns" style="margin-top:8px"><a class="b1" href="../dongbari/forms/05%EC%9E%A5_%EB%B2%BD%EC%B2%B4%EA%B1%B0%ED%91%B8%EC%A7%91%EC%84%A4%EA%B3%84%EC%8B%A4%EB%AC%B4/%EC%98%88%EC%A0%9C5-7_%ED%91%9C%EC%A4%80%EB%B2%BD%EC%B2%B4%EC%A2%85%ED%95%A9%EC%84%A4%EA%B3%84_%EC%9E%85%EB%A0%A5%ED%8F%BC.zip" download data-example="5-7">⤓ CalcpadCE 파일 받기</a></div>
+      <div class="fixed">적용 조건: 슬럼프 175 mm 이하, 내부진동다짐(다짐깊이 1.2 m 이하), 벽체 장변 2 m 이상 · 고정값 (예제와 같음) · 합판 <b>f<sub>b</sub></b> 16.8 · <b>f<sub>s</sub></b> 0.63 MPa · 수직장선 미송 60×90 <b>Z</b> 81,000 mm³ · <b>f<sub>b</sub></b> 13.0 · <b>f<sub>s</sub></b> 0.78 MPa · 수평멍에 □60×60×2.3t <b>Z</b> 9,440 mm³ · <b>I</b> 283,000 mm⁴ · <b>A<sub>w</sub></b> 254.8 mm² · <b>f<sub>b</sub></b> 181.5 · <b>f<sub>s</sub></b> 110 MPa (KS D 3568 부표 1, SRT275 가정) · 타이 Φ16 분리형 허용인장 36.0 kN (KDS 표 2.4-1) · 온도 T는 −18℃보다 높아야 합니다.</div>
+    </form>
+    <div>
+      <div id="verdict" class="verdict"></div>
+      <div class="panel plot"><h3>부재별 검토비</h3><div id="pl"></div>
+        <div class="lg"><span><i style="background:#1A3A5C"></i>검토비 1.0 이하</span><span><i style="background:#c2402f"></i>1.0 초과 (재검토)</span></div></div>
+      <div class="panel res" id="steps"></div>
+      <div class="disc"><b>사용 안내</b> · 이 계산기는 설계 검토를 돕는 참고용 도구입니다. 입력값과 결과의 적정성 확인, 최종 설계에 대한 책임은 사용자에게 있습니다. 버팀대·앵커는 이 계산에 들어 있지 않습니다. 오류를 발견하시면 <a href="mailto:laonlee80@naver.com?subject=%5B%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4%5D%20%EB%8F%99%EB%B0%94%EB%A6%AC%205-7%20%EC%9B%B9%20%EA%B3%84%EC%82%B0%EA%B8%B0" style="color:var(--navy);font-weight:700">알려 주세요</a>.</div>
+    </div>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script id="calc">
+/* 예제 5-7 계산 — CalcpadCE 파일 예제5-7_표준벽체종합설계_입력폼.cpd 와 같은 절차 (단위: N, mm, MPa / 측압 kN/m²) */
+function calcDB57(p){
+  var r = {fbp:16.8, fsp:0.63, Ep:11000, Zj:81000, Aj:5400, Ij:3645000, fbj:13.0, fsj:0.78, Ej:11000,
+           Zw:9440, Iw:283000, Aw:254.8, fbw:181.5, fsw:110, Ew:210000, Nallow:36.0, Nallow13:18.0};
+  /* Step 1 측압 */
+  r.inRange = p.R <= 2.1 && p.h < 4.2;                 /* 식 (1.6-3) 적용 범위 */
+  r.pe = p.Cw*p.Cc*(7.2 + 790*p.R/(p.T + 18));
+  r.pmin = 30*p.Cw; r.pmax = p.gc*p.h;
+  r.minOK = r.pe >= r.pmin; r.maxOK = r.pe <= r.pmax;
+  r.pc = Math.min(Math.max(r.pe, r.pmin), r.pmax);
+  r.pd = Math.floor(10*r.pc + 0.5)/10;                 /* 채택값: 0.1 단위 반올림 */
+  /* Step 2 거푸집널 (폭 1 m, 스팬 a) */
+  r.w = r.pd;                                          /* N/mm */
+  r.Zp = 1000*p.tp*p.tp/6; r.Ap = 1000*p.tp; r.Ip = 1000*Math.pow(p.tp,3)/12;
+  r.sp = (r.w*p.a*p.a/8)/r.Zp; r.epb = r.sp/r.fbp;
+  r.tp_ = 1.5*(r.w*p.a/2)/r.Ap; r.eps = r.tp_/r.fsp;
+  r.dp = 5*r.w*Math.pow(p.a,4)/(384*r.Ep*r.Ip); r.dpa = Math.min(p.a/360, 3); r.epd = r.dp/r.dpa;
+  r.okP = r.sp <= r.fbp && r.tp_ <= r.fsp && r.dp <= r.dpa;
+  /* Step 3 수직장선 (스팬 b) */
+  r.wj = r.pd*p.a/1000;
+  r.sj = (r.wj*p.b*p.b/8)/r.Zj; r.ejb = r.sj/r.fbj;
+  r.tj = 1.5*(r.wj*p.b/2)/r.Aj; r.ejs = r.tj/r.fsj;
+  r.dj = 5*r.wj*Math.pow(p.b,4)/(384*r.Ej*r.Ij); r.dja = p.b/360; r.ejd = r.dj/r.dja;
+  r.okJ = r.sj <= r.fbj && r.tj <= r.fsj && r.dj <= r.dja;
+  /* Step 4 수평멍에 (스팬 c) */
+  r.ww = r.pd*p.b/1000;
+  r.sw = (r.ww*p.c*p.c/8)/r.Zw; r.ewb = r.sw/r.fbw;
+  r.tw = (r.ww*p.c/2)/r.Aw; r.ews = r.tw/r.fsw;
+  r.dw = 5*r.ww*Math.pow(p.c,4)/(384*r.Ew*r.Iw); r.dwa = p.c/360; r.ewd = r.dw/r.dwa;
+  r.okW = r.sw <= r.fbw && r.tw <= r.fsw && r.dw <= r.dwa;
+  /* Step 5 타이 */
+  r.Nt = r.pd*p.c*p.b/1e6; r.et = r.Nt/r.Nallow; r.et13 = r.Nt/r.Nallow13; r.okT = r.Nt <= r.Nallow;
+  r.ok = r.okP && r.okJ && r.okW && r.okT;
+  return r;
+}
+</script>
+<script>
+(function(){
+  var $=WC.$,f=WC.f,v=WC.v,V=WC.V,eq=WC.eq,chk=WC.chk,step=WC.step;
+  /* 검토비 막대 — items:[{g:'부재', n:'검토', v:검토비}] */
+  function bars(el, items){
+    var W=Math.max(300,Math.min(900,el.clientWidth||640)), L=W<480?132:176, R=58, rh=24, T=22, mx=1.25;
+    items.forEach(function(it){ if(isFinite(it.v)&&it.v*1.08>mx) mx=it.v*1.08; });
+    if(mx>3) mx=3;
+    var H=T+items.length*rh+26, X=function(v){ return L+Math.min(v,mx)/mx*(W-L-R); };
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="부재별 검토비 막대 그림">', last='';
+    s+='<line x1="'+X(1)+'" y1="'+(T-6)+'" x2="'+X(1)+'" y2="'+(H-22)+'" stroke="#c2402f" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s+='<text x="'+X(1)+'" y="'+(T-10)+'" font-size="11" text-anchor="middle" fill="#c2402f">1.0</text>';
+    items.forEach(function(it,i){
+      var y=T+i*rh, over=it.v>1+1e-12, col=over?'#c2402f':'#1A3A5C';
+      if(it.g!==last){ s+='<text x="0" y="'+(y+15)+'" font-size="12" font-weight="700" fill="#1b2530">'+it.g+'</text>'; last=it.g; }
+      s+='<text x="'+(L-8)+'" y="'+(y+15)+'" font-size="12" text-anchor="end" fill="#46525e">'+it.n+'</text>';
+      s+='<rect x="'+L+'" y="'+(y+4)+'" width="'+(W-L-R)+'" height="'+(rh-9)+'" fill="#f1f3f6"/>';
+      s+='<rect x="'+L+'" y="'+(y+4)+'" width="'+Math.max(0,X(it.v)-L)+'" height="'+(rh-9)+'" fill="'+col+'"/>';
+      s+='<text x="'+(W-R+6)+'" y="'+(y+15)+'" font-size="12" font-weight="700" fill="'+col+'">'+e2(it.v)+(over?' ✕':'')+'</text>';
+    });
+    s+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" font-size="12" text-anchor="middle" fill="#46525e">검토비 (발생값 ÷ 허용값)</text></svg>';
+    el.innerHTML=s;
+  }
+  function r3(name,sym,val,den,eta,u){ return eq(name, sym+' = '+v(val,3,u)+' ≤ '+f(den,3)+' → 검토비 '+ev(eta)); }
+  function e2(x){ return (typeof x==='number'&&isFinite(x))?x.toFixed(2):'–'; }
+  function ev(x){ return '<span class="v">'+e2(x)+'</span>'; }
+  function why(b,s,d){ return b>1+1e-12?'휨 초과':(s>1+1e-12?'전단 초과':'처짐 초과'); }
+  function run(p){
+    var V1=$('verdict');
+    if(!(p.T > -18)){ V1.className='verdict err'; V1.innerHTML='<div class="big">입력 확인</div><div class="msg">온도 T는 −18℃보다 높아야 합니다.</div>'; $('steps').innerHTML=''; $('pl').innerHTML=''; return {verdict:'ERR'}; }
+    var r=calcDB57(p);
+    var gp=Math.max(r.epb,r.eps,r.epd), gj=Math.max(r.ejb,r.ejs,r.ejd), gw=Math.max(r.ewb,r.ews,r.ewd);
+    var cls=!r.inRange?'err':(r.ok?'ok':'ng');
+    V1.className='verdict '+cls;
+    V1.innerHTML='<div class="big">'+(!r.inRange?'범위 밖':(r.ok?'만족':'재검토'))+'</div><div class="kv"><span>설계 측압<b>'+f(r.pd,1)+' kN/m²</b></span><span>거푸집널<b>'+e2(gp)+'</b></span><span>장선<b>'+e2(gj)+'</b></span><span>멍에<b>'+e2(gw)+'</b></span><span>타이<b>'+f(r.Nt,2)+' kN ('+e2(r.et)+')</b></span></div>'
+      +(!r.inRange?'<div class="msg">이 계산기의 식 (1.6-3) 적용 범위(R ≤ 2.1 m/h, h &lt; 4.2 m)를 벗어난 입력입니다. 아래 값은 식 (1.6-3)을 그대로 쓴 참고값입니다.</div>':(r.ok?'':'<div class="msg">검토비가 1.0을 넘는 부재가 있습니다. 앞 부재의 간격을 바꾸면 뒤 부재의 하중이 함께 바뀝니다.</div>'));
+    bars($('pl'),[{g:'거푸집널 '+f(p.tp,0)+' mm',n:'휨',v:r.epb},{g:'거푸집널 '+f(p.tp,0)+' mm',n:'전단',v:r.eps},{g:'거푸집널 '+f(p.tp,0)+' mm',n:'처짐',v:r.epd},
+      {g:'수직장선 60×90',n:'휨',v:r.ejb},{g:'수직장선 60×90',n:'전단',v:r.ejs},{g:'수직장선 60×90',n:'처짐',v:r.ejd},
+      {g:'수평멍에 □60×60',n:'휨',v:r.ewb},{g:'수평멍에 □60×60',n:'전단',v:r.ews},{g:'수평멍에 □60×60',n:'처짐',v:r.ewd},
+      {g:'타이 Φ16',n:'인장',v:r.et}]);
+    var c0 = p.R > 2.1 ? 'R &gt; 2.1 m/h → 식 (1.6-3) 범위 밖' : (p.h >= 4.2 ? 'h ≥ 4.2 m → 식 (1.6-4) 적용 대상(예제 5-2)' : 'R ≤ 2.1 m/h, h &lt; 4.2 m → 식 (1.6-3)');
+    var h='';
+    h+=step('Step 1: 측압 산정','KDS 21 50 00:2024 1.6.3',
+       chk(r.inRange,c0,r.inRange?'ok':'wip')
+      +eq('경험식 측압',V('p')+' = '+V('C','w')+V('C','c')+'[7.2 + 790'+V('R')+'/('+V('T')+' + 18)] = '+f(p.Cw,2)+' × '+f(p.Cc,2)+' × [7.2 + 790×'+f(p.R,2)+'/('+f(p.T,1)+' + 18)] = '+v(r.pe,2,'kN/m²'))
+      +eq('하한 · 상한','30·'+V('C','w')+' = '+v(r.pmin,1)+', '+V('γ','c')+V('h')+' = '+f(p.gc,2)+' × '+f(p.h,2)+' = '+v(r.pmax,1,'kN/m²'))
+      +chk(r.minOK,r.minOK?'계산값 ≥ 하한 → 계산값 채택':'계산값 &lt; 하한 → 하한 적용',r.minOK?'ok':'wip')
+      +chk(r.maxOK,r.maxOK?'계산값 ≤ 상한':'계산값 &gt; 상한 → 정수압 적용',r.maxOK?'ok':'wip')
+      +eq('설계 측압',V('p','max')+' = '+v(r.pc,2)+' → 채택 '+v(r.pd,1,'kN/m²')+' <span class="note">(0.1 단위 반올림)</span>'));
+    h+=step('Step 2: 거푸집널','합판 '+f(p.tp,0)+' mm, 폭 1 m, 단순보, 장선 간격 a',
+       eq('선하중 · 단면',V('w')+' = '+v(r.w,1,'N/mm')+', '+V('Z','p')+' = '+v(r.Zp,0,'mm³')+', '+V('I','p')+' = '+v(r.Ip,0,'mm⁴'))
+      +r3('휨응력',V('σ')+' = ('+V('w')+V('a')+'²/8)/'+V('Z','p'),r.sp,r.fbp,r.epb,'MPa')
+      +r3('전단응력',V('τ')+' = 1.5('+V('w')+V('a')+'/2)/'+V('A','p'),r.tp_,r.fsp,r.eps,'MPa')
+      +r3('처짐',V('δ')+' (허용 min('+V('a')+'/360, 3 mm), A급)',r.dp,r.dpa,r.epd,'mm')
+      +chk(r.okP,r.okP?'휨·전단·처짐 모두 만족 → 장선 간격 a = '+f(p.a,0)+' mm 적용':why(r.epb,r.eps,r.epd)+' → a를 줄인다'));
+    h+=step('Step 3: 수직장선','미송 60×90, 스팬 b',
+       eq('장선 선하중',V('w','j')+' = '+V('p')+'·'+V('a')+' = '+f(r.pd,1)+' × '+f(p.a/1000,3)+' = '+v(r.wj,2,'N/mm'))
+      +r3('휨응력',V('σ')+' = ('+V('w','j')+V('b')+'²/8)/'+V('Z','j'),r.sj,r.fbj,r.ejb,'MPa')
+      +r3('전단응력',V('τ')+' = 1.5('+V('w','j')+V('b')+'/2)/'+V('A','j'),r.tj,r.fsj,r.ejs,'MPa')
+      +r3('처짐',V('δ')+' (허용 '+V('b')+'/360)',r.dj,r.dja,r.ejd,'mm')
+      +chk(r.okJ,r.okJ?'휨·전단·처짐 모두 만족 → 멍에 간격 b = '+f(p.b,0)+' mm 적용':(r.ejb>1+1e-12?'휨 초과 → b를 줄인다':(r.ejs>1+1e-12?'전단 초과 → b 또는 a를 줄인다':'처짐 초과 → b를 줄인다'))));
+    h+=step('Step 4: 수평멍에','□60×60×2.3t 2본 1조 가운데 1본, 스팬 c',
+       eq('멍에 선하중',V('w','w')+' = '+V('p')+'·'+V('b')+' = '+f(r.pd,1)+' × '+f(p.b/1000,3)+' = '+v(r.ww,2,'N/mm'))
+      +r3('휨응력',V('σ')+' = ('+V('w','w')+V('c')+'²/8)/'+V('Z','w'),r.sw,r.fbw,r.ewb,'MPa')
+      +r3('전단응력',V('τ')+' = ('+V('w','w')+V('c')+'/2)/'+V('A','w'),r.tw,r.fsw,r.ews,'MPa')
+      +r3('처짐',V('δ')+' (허용 '+V('c')+'/360)',r.dw,r.dwa,r.ewd,'mm')
+      +chk(r.okW,r.okW?'휨·전단·처짐 모두 만족 → 타이 수평 간격 c = '+f(p.c,0)+' mm 적용':why(r.ewb,r.ews,r.ewd)+' → c를 줄인다')
+      +'<p class="note">강재 멍에를 연속 배치하면 실제 지점조건으로 다시 검토할 수 있습니다.</p>');
+    h+=step('Step 5: 타이','Φ16 분리형, s<sub>h</sub> = c, s<sub>v</sub> = b',
+       eq('타이 요구인장력',V('N','t')+' = '+V('p')+'·'+V('c')+'·'+V('b')+' = '+f(r.pd,1)+' × '+f(p.c/1000,3)+' × '+f(p.b/1000,3)+' = '+v(r.Nt,2,'kN')+' ≤ 36.0 → 검토비 '+ev(r.et))
+      +chk(r.okT,r.okT?'N<sub>t</sub> ≤ N<sub>allow</sub> → 타이 인장 만족':'N<sub>t</sub> &gt; N<sub>allow</sub> → 재검토: 간격 축소 또는 상위 규격')
+      +eq('Φ13(허용 18.0 kN) 검토비',ev(r.et13))
+      +'<p class="note">연결부(와셔·너트·콘)는 타이 이상의 성능(KDS 2.4(2)). 버팀대·앵커는 외력 조건으로 따로 검토합니다(예제 5-6 방식).</p>');
+    h+=step('채택값','등분포 이상화 모델, 버팀대 제외',
+       '<p style="font-size:15px">설계 측압 <b>'+f(r.pd,1)+' kN/m²</b> · 장선 간격 a = <b>'+f(p.a,0)+' mm</b> · 멍에 간격 b = <b>'+f(p.b,0)+' mm</b> · 타이 수평 간격 c = <b>'+f(p.c,0)+' mm</b> · 검토비: 거푸집널 '+e2(gp)+' · 장선 '+e2(gj)+' · 멍에 '+e2(gw)+' · 타이 '+e2(r.et)+'</p>'
+      +'<p class="note">실제 제품 단면·장선 위치·타이 지점·연결 상세를 확인한 뒤 설치 배치를 확정합니다. 간격을 바꾸면 그 뒤 부재를 다시 검토합니다.</p>');
+    $('steps').innerHTML=h;
+    return {verdict:!r.inRange?'범위 밖':(r.ok?'만족':'재검토')};
+  }
+  WC.init({id:'5-7',fields:{h:{def:'3.6'},gc:{def:'24'},T:{def:'20',any:true,min:-17.9},R:{def:'1.5'},Cw:{def:'1.0'},Cc:{def:'1.0'},tp:{def:'18'},a:{def:'300'},b:{def:'400'},c:{def:'800'}},run:run});
+})();
+</script>
+
+<footer class="site"><div class="wrap fi">
+  <div><b>산수허브 SANSUHUB</b><br>토목구조물의 설계 · 건설기술 개발<br><a href="../../about/">발행처 소개 · 문의</a> · <a href="../../about/#privacy">개인정보 처리 안내</a></div>
+  <div>문의 · 오류 제보 <a href="mailto:laonlee80@naver.com">laonlee80@naver.com</a><br>Calcpad는 calcpad.eu의 무료 오픈소스 계산 소프트웨어입니다.<br><span style="color:#8a949e">&copy; 2026 SANSUHUB. All rights reserved.</span></div>
+</div></footer>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.gitem.has-sub>a'));
+  items.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var li=a.parentNode, was=li.classList.contains('open');
+      document.querySelectorAll('.gitem.open').forEach(function(x){x.classList.remove('open')});
+      if(!was) li.classList.add('open');
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.gitem')) document.querySelectorAll('.gitem.open').forEach(function(x){x.classList.remove('open')});
+  });
+})();
+</script>
+<script>(function(){var t=document.querySelector(".navtoggle"),n=document.querySelector(".gnav");if(t)t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");});})();</script>
+</body>
+</html>
